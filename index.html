@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Prime Pixel entrega jogos digitais com compra segura, suporte humano e ativacao rapida."
+    />
+    <title>Prime Pixel - Jogos digitais com compra segura</title>
+    <link rel="icon" href="/assets/prime-pixel-logo.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Kanit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=11" />
+  </head>
+  <body>
+    <a class="announce" href="#/ofertas">
+      <span>
+        Compra protegida em jogos digitais. Use <strong>PRIMEPIXEL30</strong> na primeira compra.
+      </span>
+    </a>
+
+    <header class="site-header">
+      <nav class="container nav">
+        <a class="brand" href="#/">
+          <img src="/assets/prime-pixel-logo.png?v=2" alt="Prime Pixel" />
+          <span>Prime Pixel</span>
+          <span class="verified" aria-label="Loja verificada">
+            <i data-lucide="badge"></i>
+            <i data-lucide="check"></i>
+          </span>
+        </a>
+
+        <div class="search-wrap desktop-search">
+          <i data-lucide="search"></i>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Buscar produto" />
+          <div id="searchResults" class="search-results" hidden></div>
+        </div>
+
+        <ul class="nav-actions">
+          <li>
+            <button id="mobileSearchToggle" class="icon-button mobile-only" type="button" aria-label="Buscar">
+              <i data-lucide="search"></i>
+            </button>
+          </li>
+          <li class="support-wrap">
+            <button id="supportButton" class="icon-button" type="button" aria-label="Suporte">
+              <i data-lucide="headset"></i>
+            </button>
+            <div id="supportMenu" class="support-menu" hidden>
+              <div class="support-title">
+                <i data-lucide="headset"></i>
+                <span>Canais de atendimento</span>
+              </div>
+              <a href="https://chat.whatsapp.com/FdL4WfzWNkrGS51TVS3xZg" target="_blank" rel="noreferrer">
+                <i data-lucide="message-circle"></i>
+                Atendimento via WhatsApp
+                <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </li>
+          <li>
+            <a id="authLink" class="secondary-button login" href="#/login">
+              <i data-lucide="user"></i>
+              <span>Entrar</span>
+            </a>
+          </li>
+          <li>
+            <button id="cartButton" class="primary-button cart-trigger" type="button">
+              <i data-lucide="shopping-cart"></i>
+              <span>Carrinho</span>
+              <b id="cartBadge" hidden>0</b>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div id="mobileSearch" class="container mobile-search" hidden>
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input id="mobileSearchInput" type="search" autocomplete="off" placeholder="Buscar produto" />
+          <div id="mobileSearchResults" class="search-results" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-bg" aria-hidden="true">
+      <div class="grid-bg"></div>
+      <div class="glow glow-left"></div>
+      <div class="glow glow-right"></div>
+    </div>
+
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+      <div class="cart-panel">
+        <div class="cart-head">
+          <h2>Carrinho</h2>
+          <button id="closeCart" class="bare-button" type="button" aria-label="Fechar carrinho">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-coupon">
+          <label for="couponInput">Cupom de desconto</label>
+          <div>
+            <input id="couponInput" type="text" placeholder="PRIMEPIXEL30" />
+            <button id="applyCoupon" class="secondary-button" type="button">Aplicar</button>
+          </div>
+          <small id="couponMessage" aria-live="polite"></small>
+        </div>
+        <div class="cart-total">
+          <span>Valor total:</span>
+          <strong id="cartTotal">R$ 0,00</strong>
+        </div>
+        <a class="primary-button checkout" href="#/checkout">Finalizar com seguranca</a>
+      </div>
+    </aside>
+
+    <main id="app" class="app-shell"></main>
+
+    <footer class="footer">
+      <div class="container footer-top">
+        <div>
+          <a class="footer-brand" href="#/">
+            <img src="/assets/prime-pixel-logo.png?v=2" alt="" />
+            <strong>Prime Pixel</strong>
+          </a>
+          <p>Jogos digitais com entrega rapida, compra protegida e suporte direto.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#/conta">Minha conta</a>
+          <a href="#/ofertas">Ofertas</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>Copyright © 2026 - Prime Pixel.</span>
+        <a href="#/termos">Termos e condicoes</a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="/app.js?v=17"></script>
+  </body>
+</html>
