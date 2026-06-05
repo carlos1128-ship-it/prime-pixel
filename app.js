@@ -1,10 +1,38 @@
 ﻿const pixIcon = "https://cdn.centralcart.io/public/gateway-icons/icon-pix.svg";
 
+const supportUrl = "https://wa.me/93728959768";
+const redemptionSupportUrl = `${supportUrl}?text=${encodeURIComponent("Ola! Quero resgatar meu jogo da PRIME PIXEL. Usei este email na compra: ")}`;
+const legoBatmanImage = "https://www.lego.com/cdn/cs/set/assets/blt18519b2b57cf2876/02_LEGO_Dinner-dark_Hero-Standard_Desktop_v02.jpg?format=webply&fit=crop&quality=75&width=1600&height=500&dpr=1";
+
+const categoryOrder = [
+  "novidades",
+  "mais-vendidos",
+  "ofertas",
+  "corrida",
+  "esportes",
+  "acao",
+  "rpg",
+  "mundo-aberto",
+  "steam",
+];
+
+const categoryProductSlugs = {
+  novidades: ["crimson-desert", "forza-horizon-6", "pragmata", "lego-batman", "007-first-light"],
+  "mais-vendidos": ["god-of-war", "god-of-war-ragnarok", "elden-ring", "the-last-of-us-part-i", "last-of-us-part-ii"],
+  ofertas: ["persona-5-royal", "efootball-pes-2021", "guardians-of-the-galaxy", "lies-of-p", "gamebox-deluxe-1"],
+  corrida: ["forza-horizon-6", "forza-horizon-5", "need-for-speed-most-wanted", "the-crew-2", "dirt-rally-2"],
+  esportes: ["ea-sports-fc-25", "efootball-pes-2021", "nba-2k25", "tekken-8", "mortal-kombat-1"],
+  acao: ["black-myth-wukong", "sekiro", "monster-hunter-wilds", "hades", "hollow-knight"],
+  rpg: ["baldurs-gate-3", "the-witcher-3", "stardew-valley", "elden-ring", "persona-5-royal"],
+  "mundo-aberto": ["cyberpunk-2077", "red-dead-redemption-2", "death-stranding-2", "mafia-the-old-country", "crimson-desert"],
+  steam: ["last-of-us-part-ii", "elden-ring-nightreign", "tekken-8", "assetto-corsa-competizione", "baldurs-gate-3"],
+};
+
 const defaultStore = {
   version: 2,
   categories: [
     { id: "gamebox", name: "GameBox Aleatoria", description: "Pacotes surpresa com jogos para biblioteca Steam.", featured: true },
-    { id: "novidades", name: "Novidades", description: "Lancamentos e titulos recentes com curadoria Prime Pixel.", featured: true },
+    { id: "novidades", name: "Novidades", description: "Lancamentos e titulos recentes com curadoria PRIME PIXEL.", featured: true },
     { id: "mais-vendidos", name: "Mais vendidos", description: "Jogos com maior procura entre clientes.", featured: true },
     { id: "pacotes", name: "Pacotes de jogos", description: "Combos selecionados para ampliar sua biblioteca.", featured: false },
     { id: "steam", name: "Jogos Steam", description: "Titulos digitais para ativacao e uso em conta propria.", featured: true },
@@ -16,10 +44,10 @@ const defaultStore = {
     { id: "mundo-aberto", name: "Mundo Aberto", description: "Jogos com mapas amplos, liberdade de exploracao e alto replay.", featured: true },
   ],
   products: [
-    product("gamebox-deluxe-1", "1x GameBox Aleatoria - Deluxe", "gamebox", 4, 19.9, 80, "https://cdn.centralcart.io/stores/21227/packages/e3683c95-f963-4ec1-8c17-4779fec8ff4e.png", "Receba um jogo surpresa selecionado pela equipe Prime Pixel. Ideal para descobrir novos titulos com baixo investimento.", 705),
+    product("gamebox-deluxe-1", "1x GameBox Aleatoria - Deluxe", "gamebox", 4, 19.9, 80, "https://cdn.centralcart.io/stores/21227/packages/e3683c95-f963-4ec1-8c17-4779fec8ff4e.png", "Receba um jogo surpresa selecionado pela equipe PRIME PIXEL. Ideal para descobrir novos titulos com baixo investimento.", 705),
     product("gamebox-deluxe-3", "3x GameBox Aleatoria - Deluxe", "gamebox", 9.9, 12, 18, "https://cdn.centralcart.io/stores/21227/packages/19c4f0f9-2a6c-454a-b098-e442d623a80d.png", "Tres selecoes surpresa com entrega automatica e melhor custo por unidade.", 765),
     product("007-first-light", "007 First Light", "novidades", 49.9, 299.9, 83, "https://cdn.centralcart.io/stores/21227/packages/faf035d3-0ef8-446f-98f5-0a295247d334.jpg", "Acao cinematografica com progressao moderna, ideal para quem busca uma campanha de alto impacto.", 3),
-    product("black-myth-wukong", "Black Myth Wukong", "novidades", 49.9, 279.9, 82, "https://cdn.centralcart.io/stores/21227/packages/727d9da5-a456-48a1-a4ee-9d59ae047577.jpeg", "RPG de acao com combate tecnico, ambientacao mitologica e producao premium.", 9),
+    product("black-myth-wukong", "Black Myth Wukong", "acao", 49.9, 279.9, 82, "https://cdn.centralcart.io/stores/21227/packages/727d9da5-a456-48a1-a4ee-9d59ae047577.jpeg", "RPG de acao com combate tecnico, ambientacao mitologica e producao premium.", 9),
     product("pragmata", "Pragmata", "novidades", 49.9, 299.9, 83, "https://cdn.centralcart.io/stores/21227/packages/768b79c6-8678-433c-a394-1b590fe8f5d2.jpeg", "Ficcao cientifica com exploracao, narrativa e visual futurista.", 12),
     product("forza-horizon-6", "Forza Horizon 6", "novidades", 49.9, 299.9, 83, "https://cdn.centralcart.io/stores/21227/packages/3323c0e8-f6cd-4ac1-8615-74bf4e94441c.jpeg", "Corridas em mundo aberto com foco em velocidade, colecao e experiencia visual.", 15),
     product("crimson-desert", "Crimson Desert", "novidades", 34.9, 349.9, 90, "https://cdn.centralcart.io/stores/21227/packages/a9318fdd-602e-4753-8347-c700626e08ad.jpeg", "Aventura de acao em mundo aberto com combates intensos e narrativa expansiva.", 6),
@@ -29,7 +57,7 @@ const defaultStore = {
     product("the-last-of-us-part-i", "The Last of Us Part I", "mais-vendidos", 19.9, 249.9, 92, "https://cdn.centralcart.io/stores/21227/packages/733c65fb-f5f2-4419-8215-94c616052125.jpeg", "Drama de sobrevivencia com foco narrativo, tensao e apresentacao cinematografica.", 17),
     product("god-of-war-ragnarok", "God of War Ragnarok", "mais-vendidos", 19.9, 249.9, 92, "https://cdn.centralcart.io/stores/21227/packages/19d272c8-f61a-41f2-b066-7b7f4d6a85c0.jpeg", "Sequencia de alto impacto com combate expandido e narrativa emocional.", 21),
     product("resident-evil-requiem", "Resident Evil Requiem", "pacotes", 34.9, 349.9, 90, "https://cdn.centralcart.io/stores/21227/packages/e0dd6106-4762-4a87-a343-110d1310e2e6.jpeg", "Terror de sobrevivencia com atmosfera premium e foco em investigacao.", 8),
-    product("lego-batman", "LEGO Batman: O Legado do Cavaleiro das Trevas", "pacotes", 49.9, 299.9, 83, "https://cdn.centralcart.io/stores/21227/packages/e93b0902-760a-4122-a179-60a39f17b431.jpeg", "Aventura acessivel e divertida com colecionaveis, humor e cooperacao.", 11),
+    product("lego-batman", "LEGO® Batman™: Legacy of the Dark Knight", "novidades", 49.9, 299.9, 83, legoBatmanImage, "Aventura LEGO em mundo aberto por Gotham City, com combate renovado, veiculos iconicos e a jornada do Batman da origem a lenda.", 11),
     product("mafia-the-old-country", "Mafia: The Old Country", "pacotes", 29.9, 299.9, 90, "https://cdn.centralcart.io/stores/21227/packages/cb04ad77-317c-4b01-94ca-fc93fdb3da0e.jpeg", "Narrativa criminal com ambientacao historica, acao e foco cinematografico.", 10),
     product("death-stranding-2", "DEATH STRANDING 2: ON THE BEACH", "pacotes", 34.9, 399.9, 91, "https://cdn.centralcart.io/stores/21227/packages/25b0ee96-acc4-460a-bef1-bac52e714979.jpeg", "Experiencia autoral com exploracao, gestao de recursos e narrativa singular.", 4),
     product("mortal-kombat-1", "Mortal Kombat 1", "pacotes", 29.9, 199.9, 85, "https://cdn.centralcart.io/stores/21227/packages/5994d5c5-b044-48fb-889a-cecf06d616f6.jpeg", "Luta competitiva com elenco forte, modos variados e apresentacao intensa.", 29),
@@ -65,11 +93,14 @@ const defaultStore = {
     { id: "PX-1093", customer: "Ana Costa", total: 34.9, status: "Entregue", date: "2026-06-01" },
     { id: "PX-1094", customer: "Rafael Nunes", total: 14.9, status: "Pago", date: "2026-06-02" },
   ],
+  gameKeys: [],
 };
 
 const state = {
   store: loadStore(),
   cart: loadJson("prime-pixel-cart-v2", []),
+  localOrderIds: loadJson("prime-pixel-local-orders-v1", []),
+  localOrders: [],
   customer: null,
   loading: false,
   adminAuthenticated: false,
@@ -78,6 +109,9 @@ const state = {
   checkoutCoupon: "",
   checkoutQuote: null,
   pixPayment: null,
+  orderStatus: null,
+  orderPollTimer: null,
+  purchasePopupOrderId: null,
 };
 
 const api = {
@@ -165,6 +199,7 @@ async function syncFromApi() {
   if (remote?.data?.products?.length) {
     state.store = remote.data;
     state.customer = remote.data.customer || state.customer;
+    await refreshLocalOrders();
     saveStore();
     renderCart();
     render();
@@ -173,10 +208,36 @@ async function syncFromApi() {
   const seeded = await apiRequest("/api/bootstrap", { method: "PUT", body: state.store });
   if (seeded?.data?.products?.length) {
     state.store = seeded.data;
+    await refreshLocalOrders();
     saveStore();
     renderCart();
     render();
   }
+}
+
+function saveLocalOrderIds() {
+  state.localOrderIds = [...new Set(state.localOrderIds.filter(Boolean))].slice(0, 30);
+  saveJson("prime-pixel-local-orders-v1", state.localOrderIds);
+}
+
+function rememberLocalOrder(orderId) {
+  if (!orderId) return;
+  state.localOrderIds = [orderId, ...state.localOrderIds.filter((id) => id !== orderId)];
+  saveLocalOrderIds();
+}
+
+async function refreshLocalOrders() {
+  const ids = [...new Set(state.localOrderIds.filter(Boolean))];
+  if (!ids.length) {
+    state.localOrders = [];
+    return [];
+  }
+  const results = await Promise.all(ids.map(async (id) => {
+    const result = await apiRequest(`/api/orders/${encodeURIComponent(id)}/status`);
+    return result?.ok ? result.data : null;
+  }));
+  state.localOrders = results.filter(Boolean);
+  return state.localOrders;
 }
 
 async function persistRemote(path, method, body) {
@@ -229,6 +290,10 @@ function route() {
     if (adminPath === "/admin/produtos") return { path: "/admin/produtos", params: new URLSearchParams() };
     if (adminPath === "/admin/categorias") return { path: "/admin/categorias", params: new URLSearchParams() };
     if (adminPath === "/admin/cupons") return { path: "/admin/cupons", params: new URLSearchParams() };
+    if (adminPath === "/admin/keys") return { path: "/admin/keys", params: new URLSearchParams() };
+  }
+  if (window.location.pathname.startsWith("/pedido/")) {
+    return { path: `/pedido/${window.location.pathname.split("/").pop()}`, params: new URLSearchParams() };
   }
   const hash = window.location.hash || "#/";
   const [path, query = ""] = hash.slice(1).split("?");
@@ -247,7 +312,14 @@ function navigate(path) {
 function render() {
   updateAuthLink();
   const { path } = route();
+  if (path === "/checkout" || path.startsWith("/pedido/")) closeCart();
+  const checkoutPolling = path === "/checkout" && Boolean(state.pixPayment?.orderId);
+  if (!path.startsWith("/pedido/") && !checkoutPolling && state.orderPollTimer) {
+    clearInterval(state.orderPollTimer);
+    state.orderPollTimer = null;
+  }
   if (path.startsWith("/produto/")) return renderProductPage(path.replace("/produto/", ""));
+  if (path.startsWith("/pedido/")) return renderOrderStatus(path.replace("/pedido/", ""));
   if (path === "/login") return renderLogin();
   if (path === "/conta") return renderAccount();
   if (path === "/checkout") return renderCheckout();
@@ -255,6 +327,7 @@ function render() {
   if (path === "/admin/produtos") return renderAdmin("products");
   if (path === "/admin/categorias") return renderAdmin("categories");
   if (path === "/admin/cupons") return renderAdmin("coupons");
+  if (path === "/admin/keys") return renderAdmin("keys");
   if (path === "/ofertas") return renderStore("ofertas");
   if (path === "/termos") return renderTerms();
   return renderStore();
@@ -270,10 +343,10 @@ function bindRenderedForms() {
   const bindings = {
     adminLoginForm: handleAdminLogin,
     customerLoginForm: handleCustomerLogin,
-    customerRegisterForm: handleCustomerRegister,
     productForm: handleProductForm,
     categoryForm: handleCategoryForm,
     couponForm: handleCouponForm,
+    keyForm: handleKeyForm,
     checkoutForm: handlePixCheckout,
   };
   Object.entries(bindings).forEach(([id, handler]) => {
@@ -289,14 +362,12 @@ function bindRenderedForms() {
 }
 
 function renderStore(categoryFilter = null) {
-  const categories = state.store.categories.filter((category) =>
-    categoryFilter ? category.id === categoryFilter : category.featured && category.active !== false
-  );
+  const categories = orderedCategories(categoryFilter);
   setApp(`
     <section class="container hero">
       <div class="hero-copy">
-        <div class="brand-banner" aria-label="Prime Pixel">
-          <img src="/assets/prime-pixel-logo.png?v=2" alt="Prime Pixel" />
+        <div class="brand-banner" aria-label="PRIME PIXEL">
+          <img src="/assets/prime-pixel-logo.png?v=2" alt="PRIME PIXEL" />
         </div>
         <div class="hero-actions">
           <a class="primary-button hero-button" href="#/ofertas">
@@ -348,8 +419,34 @@ function trustItem(icon, title, text) {
   `;
 }
 
+function orderedCategories(categoryFilter = null) {
+  let visible = state.store.categories.filter((category) =>
+    categoryFilter ? category.id === categoryFilter || category.slug === categoryFilter : category.featured && category.active !== false
+  );
+  if (categoryFilter) return visible;
+  visible = visible.filter((category) => categoryOrder.includes(category.slug || category.id));
+  return visible.sort((left, right) => {
+    const leftKey = left.slug || left.id;
+    const rightKey = right.slug || right.id;
+    const leftIndex = categoryOrder.indexOf(leftKey);
+    const rightIndex = categoryOrder.indexOf(rightKey);
+    return (leftIndex === -1 ? 99 : leftIndex) - (rightIndex === -1 ? 99 : rightIndex);
+  });
+}
+
+function productsForCategory(category) {
+  const key = category.slug || category.id;
+  const curated = categoryProductSlugs[key] || categoryProductSlugs[category.id];
+  const bySlug = new Map(allProducts().map((item) => [item.slug || item.id, item]));
+  const selected = curated
+    ? curated.map((slug) => bySlug.get(slug)).filter(Boolean)
+    : [];
+  if (selected.length >= 5 || curated) return selected.slice(0, 5);
+  return allProducts().filter((item) => item.categoryId === category.id).slice(0, 5);
+}
+
 function renderCategory(category) {
-  const products = allProducts().filter((item) => item.categoryId === category.id).slice(0, 10);
+  const products = productsForCategory(category);
   if (!products.length) return "";
   return `
     <section class="category">
@@ -370,7 +467,7 @@ function renderCategory(category) {
 function renderProductCard(item) {
   const available = Number(item.stock || 0) > 0;
   return `
-    <article class="product-card ${available ? "" : "is-sold-out"}">
+    <article class="product-card">
       <a class="media" href="#/produto/${item.id}" aria-label="Abrir ${item.name}">
         <img src="${item.image}" alt="${item.name}" loading="lazy" />
       </a>
@@ -380,13 +477,13 @@ function renderProductCard(item) {
           <div>
             ${renderDiscount(item)}
             <p class="price">${currency(item.price)}</p>
-            <p class="pix-label">${available ? "A vista no Pix" : "Esgotado"}</p>
+            <p class="pix-label">${available ? "A vista no Pix" : "Resgate via WhatsApp"}</p>
           </div>
           <span class="pix-icon"><img src="${pixIcon}" alt="PIX" /></span>
         </div>
-        <button class="primary-button buy-button" type="button" data-buy="${item.id}" ${available ? "" : "disabled"}>
+        <button class="primary-button buy-button" type="button" data-buy="${item.id}">
           <i data-lucide="shopping-basket"></i>
-          ${available ? "Comprar agora" : "Esgotado"}
+          Comprar agora
         </button>
       </div>
     </article>
@@ -411,6 +508,7 @@ function renderProductPage(id) {
   }
   const category = getCategory(item.categoryId);
   const available = Number(item.stock || 0) > 0;
+  const stockText = available ? `${item.stock} em estoque` : "Resgate pelo WhatsApp apos o pagamento";
   const related = allProducts().filter((productItem) => productItem.categoryId === item.categoryId && productItem.id !== item.id).slice(0, 5);
   setApp(`
     <section class="container product-page">
@@ -422,18 +520,18 @@ function renderProductPage(id) {
           <span class="eyebrow">${category?.name || "Produto digital"}</span>
           <h1>${item.name}</h1>
           <div class="product-badges">
-            <span><i data-lucide="archive"></i>${item.stock} em estoque</span>
+            <span><i data-lucide="${available ? "archive" : "message-circle"}"></i>${stockText}</span>
             <span><i data-lucide="zap"></i>${item.delivery}</span>
           </div>
           ${renderDiscount(item)}
           <p class="detail-price">${currency(item.price)}</p>
           <p class="pix-label">Pagamento via Pix com confirmacao rapida.</p>
           <div class="product-actions">
-            <button class="primary-button" type="button" data-buy="${item.id}" ${available ? "" : "disabled"}>
+            <button class="primary-button" type="button" data-buy="${item.id}">
               <i data-lucide="shopping-basket"></i>
-              ${available ? "Comprar agora" : "Esgotado"}
+              Comprar agora
             </button>
-            <button class="secondary-button" type="button" data-add="${item.id}" ${available ? "" : "disabled"}>
+            <button class="secondary-button" type="button" data-add="${item.id}">
               <i data-lucide="plus"></i>
               Adicionar ao carrinho
             </button>
@@ -495,25 +593,29 @@ function renderLogin() {
     <section class="container auth-page">
       <div class="auth-panel panel">
         <span class="eyebrow"><i data-lucide="lock-keyhole"></i> Conta segura</span>
-        <h1>Entrar ou criar conta</h1>
-        <p>Acesse seus pedidos, acompanhe entregas digitais e mantenha seus dados de compra protegidos.</p>
+        <h1>Entrar</h1>
+        <p>Acesse suas compras e entregas digitais. Se for seu primeiro acesso, a conta e criada automaticamente.</p>
         <form id="customerLoginForm" class="form-grid auth-form" method="post" action="#">
-          <h2>Entrar</h2>
           <label>Email<input name="email" type="email" autocomplete="email" required /></label>
           <label>Senha<input name="password" type="password" autocomplete="current-password" required /></label>
-          <button class="primary-button" type="submit">Entrar na conta</button>
-        </form>
-        <form id="customerRegisterForm" class="form-grid auth-form" method="post" action="#">
-          <h2>Criar conta</h2>
-          <label>Nome<input name="name" autocomplete="name" required /></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-          <label>Telefone<input name="phone" type="tel" autocomplete="tel" /></label>
-          <label>Senha<input name="password" type="password" autocomplete="new-password" minlength="6" required /></label>
-          <button class="secondary-button" type="submit">Criar acesso</button>
+          <button class="primary-button" type="submit">Entrar</button>
         </form>
       </div>
     </section>
   `);
+}
+
+function accountOrders() {
+  const byId = new Map();
+  for (const order of state.store.orders || []) {
+    if (!order?.id) continue;
+    byId.set(order.id, { order, source: "account" });
+  }
+  for (const details of state.localOrders || []) {
+    if (!details?.order?.id) continue;
+    byId.set(details.order.id, { order: details.order, details, source: "browser" });
+  }
+  return [...byId.values()].sort((a, b) => new Date(b.order.date || 0) - new Date(a.order.date || 0));
 }
 
 function renderAdminGate() {
@@ -570,36 +672,14 @@ async function handleCustomerLogin(form) {
     return;
   }
   state.customer = result.data.customer;
-  toast("Conta acessada com seguranca.");
-  await syncFromApi();
-  navigate("/conta");
-}
-
-async function handleCustomerRegister(form) {
-  const data = new FormData(form);
-  setFormBusy(form, true);
-  const result = await apiRequest("/api/customer/register", {
-    method: "POST",
-    body: {
-      name: String(data.get("name") || ""),
-      email: String(data.get("email") || ""),
-      phone: String(data.get("phone") || ""),
-      password: String(data.get("password") || ""),
-    },
-  });
-  setFormBusy(form, false);
-  if (!result?.data?.authenticated) {
-    toast(result?.error || "Nao foi possivel criar a conta.");
-    return;
-  }
-  state.customer = result.data.customer;
-  toast("Conta criada.");
+  toast(result.data.created ? "Conta criada e compras sincronizadas." : "Conta acessada com seguranca.");
   await syncFromApi();
   navigate("/conta");
 }
 
 function renderAccount() {
-  if (!state.customer) {
+  const orders = accountOrders();
+  if (!state.customer && !orders.length) {
     renderLogin();
     return;
   }
@@ -608,28 +688,32 @@ function renderAccount() {
       <div class="section-head">
         <div>
           <span class="eyebrow">Minha conta</span>
-          <h1>Acompanhe sua compra</h1>
-          <p>${state.customer.name}, acompanhe pedidos digitais e dados de entrega.</p>
+          <h1>Minhas compras</h1>
+          <p>${state.customer ? `${state.customer.name}, seus pedidos estao reunidos aqui.` : "Pedidos feitos neste navegador ficam salvos aqui."}</p>
         </div>
-        <button class="secondary-button" type="button" data-customer-logout><i data-lucide="log-out"></i> Sair</button>
+        ${state.customer
+          ? `<button class="secondary-button" type="button" data-customer-logout><i data-lucide="log-out"></i> Sair</button>`
+          : `<a class="secondary-button" href="#/login"><i data-lucide="user"></i> Entrar</a>`}
       </div>
       <div class="account-grid">
         <div class="panel">
-          <h2>Pedidos recentes</h2>
+          <h2>Minhas compras</h2>
           <div class="order-list">
-            ${state.store.orders.length ? state.store.orders.map((order) => `
-              <div class="order-row">
+            ${orders.length ? orders.map(({ order, source }) => `
+              <a class="order-row" href="/pedido/${order.id}">
                 <strong>${order.id}</strong>
-                <span>${order.status}</span>
+                <span>${statusLabel(order.status)}</span>
                 <span>${currency(order.total)}</span>
-              </div>
-            `).join("") : `<p>Nenhum pedido encontrado para esta conta.</p>`}
+                ${source === "browser" ? `<small>Neste navegador</small>` : ""}
+              </a>
+            `).join("") : `<p>Nenhuma compra encontrada.</p>`}
           </div>
         </div>
         <div class="panel">
-          <h2>Dados da conta</h2>
-          <p>Email: ${state.customer.email}</p>
-          <p>As sessoes usam cookie HTTP-only e os pedidos sao vinculados ao email cadastrado.</p>
+          <h2>${state.customer ? "Dados da conta" : "Entrar"}</h2>
+          ${state.customer
+            ? `<p>Email: ${state.customer.email}</p><p>Compras feitas sem login neste navegador tambem aparecem aqui.</p>`
+            : `<p>Entre com email e senha para salvar suas compras na conta. Se for o primeiro acesso, a conta e criada automaticamente.</p><a class="primary-button" href="#/login">Entrar</a>`}
         </div>
       </div>
     </section>
@@ -638,6 +722,7 @@ function renderAccount() {
 
 function cartPayload() {
   return state.cart
+    .filter((cartItem) => getProduct(cartItem.id))
     .map((cartItem) => ({
       id: cartItem.id,
       quantity: Number(cartItem.quantity || 1),
@@ -647,7 +732,7 @@ function cartPayload() {
 }
 
 function localCheckoutQuote() {
-  const items = state.cart.map((cartItem) => {
+  const items = state.cart.filter((cartItem) => getProduct(cartItem.id)).map((cartItem) => {
     const productItem = getProduct(cartItem.id);
     const quantity = Number(cartItem.quantity || 1);
     const unitPrice = Number(productItem?.price || 0);
@@ -704,16 +789,40 @@ function renderCheckout() {
             <span>Total final</span>
             <strong>${currency(quote.total)}</strong>
           </div>
-          <button class="primary-button checkout-action" type="submit">
-            <i data-lucide="qr-code"></i>
-            Gerar Pix
-          </button>
+          ${checkoutActionButton()}
           ${paymentStatus()}
           ${pixPaymentBox()}
         </form>
       </div>
+      ${purchaseSuccessPopup()}
     </section>
   `);
+}
+
+function checkoutActionButton() {
+  const current = checkoutOrderStatus();
+  if (state.pixPayment && isPaidStatus(current?.order?.status)) {
+    return `
+      <button class="primary-button checkout-action" type="button" disabled>
+        <i data-lucide="badge-check"></i>
+        Pagamento realizado
+      </button>
+    `;
+  }
+  if (state.pixPayment) {
+    return `
+      <button class="primary-button checkout-action" type="button" disabled>
+        <i data-lucide="clock"></i>
+        Pix aguardando pagamento
+      </button>
+    `;
+  }
+  return `
+    <button class="primary-button checkout-action" type="submit" data-generate-pix>
+      <i data-lucide="qr-code"></i>
+      Gerar Pix
+    </button>
+  `;
 }
 
 function orderSummary(quote) {
@@ -756,24 +865,260 @@ function couponInput(quote) {
 
 function paymentStatus() {
   if (!state.pixPayment) return `<div class="payment-status pending"><i data-lucide="shield-check"></i> Pedido ainda nao gerado.</div>`;
+  const current = checkoutOrderStatus();
+  const status = current?.order?.status;
+  if (isPaidStatus(status)) {
+    return `<div class="payment-status success"><i data-lucide="badge-check"></i> Pagamento realizado. Produto liberado abaixo.</div>`;
+  }
   return `<div class="payment-status pending"><i data-lucide="clock"></i> Pagamento Pix aguardando confirmacao.</div>`;
 }
 
 function pixPaymentBox() {
   if (!state.pixPayment) return "";
+  const current = checkoutOrderStatus();
+  const status = current?.order?.status;
+  if (isPaidStatus(status)) {
+    return `
+      <div class="pix-payment-box payment-approved-box">
+        <h2>Pagamento realizado</h2>
+        <div class="payment-status success"><i data-lucide="badge-check"></i> Confirmado pelo Mercado Pago</div>
+        ${deliveredItems(current.deliveries || [], current.keys || [], current.items || [])}
+        <small>Pedido: ${state.pixPayment.orderId} - Pagamento: ${state.pixPayment.paymentId}</small>
+      </div>
+    `;
+  }
   return `
     <div class="pix-payment-box">
       <h2>Pix gerado</h2>
       ${state.pixPayment.qrCodeBase64 ? `<img class="pix-qr" src="data:image/png;base64,${state.pixPayment.qrCodeBase64}" alt="QR Code Pix" />` : ""}
-      <label>Pix copia e cola<textarea readonly rows="5">${state.pixPayment.qrCode}</textarea></label>
-      <button class="secondary-button" type="button" data-copy-pix="${state.pixPayment.qrCode}">
+      <label>Pix copia e cola<textarea readonly rows="5">${state.pixPayment.pixCopyPaste || state.pixPayment.qrCode}</textarea></label>
+      <button class="secondary-button" type="button" data-copy-pix="${state.pixPayment.pixCopyPaste || state.pixPayment.qrCode}">
         <i data-lucide="copy"></i>
         Copiar codigo Pix
       </button>
       <small>Pedido: ${state.pixPayment.orderId} - Pagamento: ${state.pixPayment.paymentId}</small>
+      ${state.pixPayment.expiresAt ? `<small>Expira em: ${formatDateTime(state.pixPayment.expiresAt)}</small>` : ""}
+      <a class="secondary-button" href="/pedido/${state.pixPayment.orderId}" data-order-link="${state.pixPayment.orderId}">
+        <i data-lucide="receipt-text"></i>
+        Acompanhar pedido
+      </a>
       ${state.pixPayment.sandbox ? `<small>Modo teste: configure MERCADO_PAGO_ACCESS_TOKEN para gerar Pix real.</small>` : ""}
     </div>
   `;
+}
+
+function purchaseSuccessPopup() {
+  const current = checkoutOrderStatus();
+  if (!state.pixPayment || state.purchasePopupOrderId !== state.pixPayment.orderId || !isPaidStatus(current?.order?.status)) return "";
+  return `
+    <div class="purchase-modal" role="dialog" aria-modal="true" aria-labelledby="purchaseTitle">
+      <div class="purchase-card">
+        <button class="bare-button purchase-close" type="button" data-close-purchase-popup aria-label="Fechar aviso">
+          <i data-lucide="x"></i>
+        </button>
+        <span class="purchase-badge"><i data-lucide="party-popper"></i> Compra aprovada <span aria-hidden="true">🎉</span></span>
+        <h2 id="purchaseTitle">Parabens pela compra!</h2>
+        <p>${hasAutomaticDelivery(current) ? "Seu produto ja esta liberado logo abaixo no checkout." : "Clique em Resgatar e fale conosco no WhatsApp para receber seu jogo."}</p>
+        <p>
+          Caso tenha qualquer problema, fale com o
+          <a href="${supportUrl}" target="_blank" rel="noreferrer">suporte</a>
+          via WhatsApp. Vamos orientar voce rapidinho.
+        </p>
+        <a class="primary-button purchase-redeem" href="${redemptionSupportUrl}" target="_blank" rel="noreferrer">
+          <i data-lucide="message-circle"></i>
+          Resgatar
+        </a>
+        <small>Obrigado pela compra. Volte sempre a PRIME PIXEL.</small>
+      </div>
+    </div>
+  `;
+}
+
+function hasAutomaticDelivery(orderStatus) {
+  return Boolean(orderStatus?.deliveries?.some((item) => item.status === "delivered") || orderStatus?.keys?.length);
+}
+
+function statusLabel(status) {
+  const labels = {
+    pending: "Aguardando pagamento",
+    paid: "Pago",
+    delivered: "Entregue",
+    paid_pending_delivery: "Pago - entrega pendente",
+    cancelled: "Cancelado",
+    expired: "Expirado",
+    refunded: "Reembolsado",
+  };
+  return labels[status] || status || "Aguardando pagamento";
+}
+
+function isPaidStatus(status) {
+  return ["paid", "delivered", "paid_pending_delivery"].includes(status);
+}
+
+function checkoutOrderStatus() {
+  if (!state.pixPayment?.orderId) return null;
+  return state.orderStatus?.order?.id === state.pixPayment.orderId ? state.orderStatus : null;
+}
+
+function formatDateTime(value) {
+  if (!value) return "";
+  return new Date(value).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
+}
+
+async function fetchOrderStatus(id, silent = false) {
+  const previousStatus = state.orderStatus?.order?.id === id ? state.orderStatus?.order?.status : "";
+  const result = await apiRequest(`/api/orders/${encodeURIComponent(id)}/status`);
+  if (!result?.ok) {
+    if (!silent) toast(result?.error || "Pedido nao encontrado.");
+    return null;
+  }
+  state.orderStatus = result.data;
+  if (state.localOrderIds.includes(id)) {
+    const others = state.localOrders.filter((details) => details?.order?.id !== id);
+    state.localOrders = [result.data, ...others];
+  }
+  const nextStatus = result.data?.order?.status;
+  if (previousStatus && previousStatus !== nextStatus && isPaidStatus(nextStatus)) {
+    state.purchasePopupOrderId = id;
+    toast("Pagamento aprovado. Seu produto foi liberado abaixo.");
+  }
+  if (route().path === `/pedido/${id}`) renderOrderStatus(id, false);
+  if (route().path === "/checkout" && state.pixPayment?.orderId === id) renderCheckout();
+  return result.data;
+}
+
+function startOrderPolling(id) {
+  clearInterval(state.orderPollTimer);
+  state.orderPollTimer = setInterval(async () => {
+    const path = route().path;
+    const isOrderPage = path === `/pedido/${id}`;
+    const isCheckoutPage = path === "/checkout" && state.pixPayment?.orderId === id;
+    if (!isOrderPage && !isCheckoutPage) {
+      clearInterval(state.orderPollTimer);
+      return;
+    }
+    const data = await fetchOrderStatus(id, true);
+    const status = data?.order?.status;
+    if (["paid", "delivered", "paid_pending_delivery", "cancelled", "expired", "refunded"].includes(status)) clearInterval(state.orderPollTimer);
+  }, 3000);
+}
+
+function renderOrderStatus(id, shouldFetch = true) {
+  const current = state.orderStatus?.order?.id === id ? state.orderStatus : null;
+  if (shouldFetch) {
+    fetchOrderStatus(id, true);
+    startOrderPolling(id);
+  }
+  if (!current) {
+    setApp(`
+      <section class="container page-state">
+        <h1>Carregando pedido</h1>
+        <p>Buscando o status atualizado no servidor.</p>
+      </section>
+    `);
+    return;
+  }
+  const { order, items, keys, deliveries = [] } = current;
+  const paidLike = isPaidStatus(order.status);
+  setApp(`
+    <section class="container checkout-page order-status-page">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Pedido ${order.id}</span>
+          <h1>${statusLabel(order.status)}</h1>
+          <p>${paidLike ? "Pagamento confirmado. Entrega digital atualizada abaixo." : "A confirmacao acontece automaticamente pelo webhook do Mercado Pago."}</p>
+        </div>
+        <a class="secondary-button" href="#/"><i data-lucide="store"></i> Voltar a loja</a>
+      </div>
+      <div class="checkout-grid">
+        <div class="panel checkout-panel">
+          <h2>Produtos comprados</h2>
+          <div class="checkout-lines">
+            ${items.map((item) => `
+              <div class="checkout-line">
+                <img src="${item.image}" alt="" />
+                <div>
+                  <strong>${item.productName}</strong>
+                  <span>${item.quantity} x ${currency(item.unitPrice)}</span>
+                </div>
+                <strong>${currency(item.total)}</strong>
+              </div>
+            `).join("")}
+          </div>
+          ${paidLike ? deliveredItems(deliveries, keys, items) : `<div class="payment-status pending"><i data-lucide="clock"></i> Aguardando pagamento</div>`}
+        </div>
+        <div class="panel checkout-panel">
+          <h2>Resumo</h2>
+          <div class="summary-totals">
+            <div><span>Subtotal</span><strong>${currency(order.subtotal)}</strong></div>
+            <div><span>Desconto</span><strong>${currency(order.discountTotal)}</strong></div>
+            <div class="summary-final"><span>Total</span><strong>${currency(order.total)}</strong></div>
+          </div>
+          <div class="payment-status ${paidLike ? "success" : "pending"}">
+            <i data-lucide="${paidLike ? "badge-check" : "clock"}"></i>
+            ${statusLabel(order.status)}
+          </div>
+        </div>
+      </div>
+    </section>
+  `);
+}
+
+function deliveredKeys(keys) {
+  if (!keys.length) return `<div class="payment-status pending"><i data-lucide="key-round"></i> Pagamento confirmado. Entrega em preparacao.</div>`;
+  return `
+    <div class="delivered-keys">
+      <h2>Keys liberadas</h2>
+      ${keys.map((key) => `
+        <div class="key-line">
+          <span>${key.productName}</span>
+          <code>${key.keyCode}</code>
+          <button class="secondary-button icon-only" type="button" data-copy-pix="${key.keyCode}" aria-label="Copiar key"><i data-lucide="copy"></i></button>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function redemptionInstructions(items = []) {
+  const productNames = items.map((item) => item.productName).filter(Boolean);
+  return `
+    <div class="redemption-box">
+      <h2>Resgate pelo WhatsApp</h2>
+      ${productNames.length ? `<p>Pedido aprovado para: ${productNames.join(", ")}.</p>` : ""}
+      <p>Entre em contato conosco para resgatar o seu jogo.</p>
+      <ol>
+        <li>Mande uma mensagem informando o email que utilizou na hora da compra.</li>
+        <li>Envie um print da compra efetuada no nosso site.</li>
+        <li>Solicite o resgate do jogo comprado.</li>
+      </ol>
+      <a class="primary-button" href="${redemptionSupportUrl}" target="_blank" rel="noreferrer">
+        <i data-lucide="message-circle"></i>
+        Resgatar no WhatsApp
+      </a>
+    </div>
+  `;
+}
+
+function deliveredItems(deliveries, keys, items = []) {
+  if (deliveries?.length) {
+    return `
+      <div class="delivered-keys">
+        <h2>Entrega digital</h2>
+        ${deliveries.map((item) => {
+          if (item.type === "link" && item.status === "delivered") {
+            return `<div class="key-line link-delivery"><span>${item.productName}</span><code>${item.value}</code><a class="secondary-button" href="${item.value}" target="_blank" rel="noreferrer">Acessar produto</a><button class="secondary-button icon-only" type="button" data-copy-pix="${item.value}" aria-label="Copiar link"><i data-lucide="copy"></i></button></div>`;
+          }
+          if (item.type === "manual" || item.status === "pending") {
+            return `<div class="payment-status pending"><i data-lucide="package-open"></i> ${item.productName || "Produto"}: entrega manual em processamento.</div>`;
+          }
+          return `<div class="key-line"><span>${item.productName}</span><code>${item.value}</code><button class="secondary-button icon-only" type="button" data-copy-pix="${item.value}" aria-label="Copiar entrega"><i data-lucide="copy"></i></button></div>`;
+        }).join("")}
+      </div>
+    `;
+  }
+  if (keys?.length) return deliveredKeys(keys || []);
+  return redemptionInstructions(items);
 }
 
 function renderAdmin(tab) {
@@ -785,9 +1130,9 @@ function renderAdmin(tab) {
     <section class="admin-layout">
       <aside class="admin-sidebar">
         <div class="admin-logo">
-          <img src="/assets/prime-pixel-logo.png?v=2" alt="" />
+          <img src="/assets/prime-pixel-icon.png?v=1" alt="" />
           <div>
-            <strong>Prime Pixel</strong>
+            <strong>PRIME PIXEL</strong>
             <span>Admin</span>
           </div>
         </div>
@@ -795,18 +1140,20 @@ function renderAdmin(tab) {
         ${adminNavItem("products", "package", "Produtos", tab)}
         ${adminNavItem("categories", "folders", "Categorias", tab)}
         ${adminNavItem("coupons", "badge-percent", "Descontos", tab)}
+        ${adminNavItem("keys", "key-round", "Entregaveis", tab)}
         <button class="admin-nav admin-logout" type="button" data-admin-logout><i data-lucide="log-out"></i> Sair</button>
         <a href="#/" class="admin-nav"><i data-lucide="store"></i> Loja</a>
       </aside>
       <section class="admin-content">
-        ${tab === "products" ? adminProducts() : tab === "categories" ? adminCategories() : tab === "coupons" ? adminCoupons() : adminDashboard()}
+        ${tab === "products" ? adminProducts() : tab === "categories" ? adminCategories() : tab === "coupons" ? adminCoupons() : tab === "keys" ? adminKeys() : adminDashboard()}
       </section>
     </section>
   `);
 }
 
 function adminNavItem(id, icon, label, current) {
-  const href = id === "dashboard" ? "/admin" : `/admin/${id === "products" ? "produtos" : id === "categories" ? "categorias" : "cupons"}`;
+  const segment = id === "products" ? "produtos" : id === "categories" ? "categorias" : id === "coupons" ? "cupons" : "keys";
+  const href = id === "dashboard" ? "/admin" : `/admin/${segment}`;
   return `<a class="admin-nav ${current === id ? "active" : ""}" href="${href}"><i data-lucide="${icon}"></i>${label}</a>`;
 }
 
@@ -883,6 +1230,16 @@ function adminProducts() {
           <label>Desconto %<input name="discountPercent" type="number" min="0" max="99" step="1" /></label>
           <label>Estoque<input name="stock" type="number" min="0" step="1" required /></label>
         </div>
+        <div class="form-2">
+          <label>Tipo de entrega
+            <select name="deliveryType">
+              <option value="key">Key unica</option>
+              <option value="link">Link unico</option>
+              <option value="manual">Manual</option>
+            </select>
+          </label>
+          <label>Link padrao opcional<input name="deliveryUrl" placeholder="https://..." /></label>
+        </div>
         <label>Descricao<textarea name="description" rows="4" required></textarea></label>
         <label class="check-row"><input name="active" type="checkbox" checked /> Produto ativo</label>
         <label class="check-row"><input name="isFeatured" type="checkbox" /> Destaque no catalogo</label>
@@ -902,7 +1259,7 @@ function adminProducts() {
               <img src="${item.image}" alt="" />
               <div>
                 <strong>${item.name}</strong>
-                <span>${getCategory(item.categoryId)?.name || item.categoryName || "Sem categoria"} - ${currency(item.price)} - Estoque: ${item.stock} - ${item.active ? "Ativo" : "Inativo"}</span>
+                <span>${getCategory(item.categoryId)?.name || item.categoryName || "Sem categoria"} - ${currency(item.price)} - Estoque: ${item.stock} - Entrega: ${item.deliveryType || "key"} - ${item.active ? "Ativo" : "Inativo"}</span>
               </div>
               <button class="secondary-button icon-only" type="button" data-edit-product="${item.id}" aria-label="Editar ${item.name}"><i data-lucide="pencil"></i></button>
               <button class="danger-button icon-only" type="button" data-delete-product="${item.id}" aria-label="Apagar ${item.name}"><i data-lucide="trash-2"></i></button>
@@ -1009,12 +1366,66 @@ function adminCoupons() {
   `;
 }
 
+function adminKeys() {
+  const available = (state.store.gameKeys || []).filter((item) => item.status === "available").length;
+  const delivered = (state.store.gameKeys || []).filter((item) => item.status === "delivered").length;
+  const reserved = (state.store.gameKeys || []).filter((item) => item.status === "reserved").length;
+  return `
+    <div class="admin-head">
+      <div>
+        <span class="eyebrow">Entrega digital</span>
+        <h1>Entregaveis</h1>
+        <p>Importe uma key ou link por linha. Cada unidade e liberada uma unica vez apos o webhook confirmar pagamento aprovado.</p>
+      </div>
+    </div>
+    <div class="metric-grid compact-metrics">
+      ${metric("Disponiveis", available, "key-round")}
+      ${metric("Entregues", delivered, "badge-check")}
+      ${metric("Reservados", reserved, "lock-keyhole")}
+      ${metric("Total cadastrado", (state.store.gameKeys || []).length, "database")}
+    </div>
+    <div class="admin-split">
+      <form id="keyForm" class="panel form-grid" method="post" action="#">
+        <h2>Importar entregaveis</h2>
+        <label>Produto
+          <select name="productId" required>
+            <option value="">Selecione</option>
+            ${state.store.products.map((productItem) => `<option value="${productItem.id}">${productItem.name}</option>`).join("")}
+          </select>
+        </label>
+        <label>Tipo
+          <select name="type">
+            <option value="key">Key</option>
+            <option value="link">Link unico</option>
+          </select>
+        </label>
+        <label>Entregaveis<textarea name="keys" rows="10" placeholder="Uma key ou link por linha" required></textarea></label>
+        <button class="primary-button" type="submit"><i data-lucide="upload"></i> Importar entregaveis</button>
+      </form>
+      <div class="panel admin-panel">
+        <h2>Entregaveis cadastrados</h2>
+        <div class="admin-list">
+          ${(state.store.gameKeys || []).map((item) => `
+            <div class="admin-item text-only">
+              <div>
+                <strong>${item.productName || "Produto"}</strong>
+                <span>${item.type || "key"} - ${item.status} ${item.orderId ? `- pedido ${item.orderId}` : ""}</span>
+              </div>
+              <code>${item.keyCode}</code>
+            </div>
+          `).join("") || `<p>Nenhum entregavel cadastrado.</p>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderTerms() {
   setApp(`
     <section class="container text-page panel">
       <span class="eyebrow">Transparencia</span>
       <h1>Termos e condicoes</h1>
-      <p>A Prime Pixel organiza produtos digitais com entrega rapida, controle de estoque e suporte direto. Pagamentos, entrega e licencas devem seguir as politicas comerciais e juridicas aplicaveis.</p>
+      <p>A PRIME PIXEL organiza produtos digitais com entrega rapida, controle de estoque e suporte direto. Pagamentos, entrega e licencas devem seguir as politicas comerciais e juridicas aplicaveis.</p>
     </section>
   `);
 }
@@ -1022,13 +1433,8 @@ function renderTerms() {
 function addToCart(id, open = true) {
   const item = getProduct(id);
   if (!item) return;
-  if (item.stock <= 0) {
-    toast("Produto sem estoque no momento.");
-    return;
-  }
   const existing = state.cart.find((cartItem) => cartItem.id === id);
   if (existing) {
-    if (existing.quantity >= item.stock) return toast("Quantidade limitada ao estoque disponivel.");
     existing.quantity += 1;
   }
   else state.cart.push({ id, quantity: 1 });
@@ -1039,6 +1445,11 @@ function addToCart(id, open = true) {
 }
 
 function renderCart() {
+  const existingItems = state.cart.filter((cartItem) => getProduct(cartItem.id));
+  if (existingItems.length !== state.cart.length) {
+    state.cart = existingItems;
+    saveCart();
+  }
   const items = document.querySelector("#cartItems");
   const badge = document.querySelector("#cartBadge");
   const count = state.cart.reduce((total, item) => total + item.quantity, 0);
@@ -1095,8 +1506,6 @@ function renderCart() {
 function updateQuantity(id, delta) {
   const item = state.cart.find((cartItem) => cartItem.id === id);
   if (!item) return;
-  const productItem = getProduct(id);
-  if (delta > 0 && productItem && item.quantity >= productItem.stock) return toast("Quantidade limitada ao estoque disponivel.");
   item.quantity += delta;
   if (item.quantity <= 0) state.cart = state.cart.filter((cartItem) => cartItem.id !== id);
   saveCart();
@@ -1164,7 +1573,7 @@ function updateAuthLink() {
   if (!link) return;
   if (state.customer) {
     link.href = "#/conta";
-    link.innerHTML = `<i data-lucide="circle-user-round"></i><span>Conta</span>`;
+    link.innerHTML = `<i data-lucide="circle-user-round"></i><span>Minhas compras</span>`;
   } else {
     link.href = "#/login";
     link.innerHTML = `<i data-lucide="user"></i><span>Entrar</span>`;
@@ -1228,6 +1637,8 @@ async function handleProductForm(form) {
     description: String(data.get("description")),
     active: data.has("active"),
     isFeatured: data.has("isFeatured"),
+    deliveryType: String(data.get("deliveryType") || "key"),
+    deliveryUrl: String(data.get("deliveryUrl") || ""),
     delivery: "Entrega digital imediata",
   };
   const error = validateAdminProduct(item);
@@ -1297,6 +1708,26 @@ async function handleCouponForm(form) {
   }
 }
 
+async function handleKeyForm(form) {
+  const data = new FormData(form);
+  const productId = String(data.get("productId") || "");
+  const keys = String(data.get("keys") || "");
+  const type = String(data.get("type") || "key");
+  if (!productId) return toast("Selecione o produto dos entregaveis.");
+  if (!keys.trim()) return toast("Informe ao menos um entregavel.");
+  try {
+    toast("Importando entregaveis...");
+    setFormBusy(form, true);
+    const result = await persistRemote("/api/game-keys", "POST", { productId, keys, type });
+    toast(`${result.imported || 0} entregavel(is) importado(s).`);
+    form.reset();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    setFormBusy(form, false);
+  }
+}
+
 async function refreshCheckoutQuote() {
   if (!state.cart.length) {
     state.checkoutQuote = null;
@@ -1345,12 +1776,23 @@ async function handlePixCheckout(form) {
       orderId: result.data.orderId,
       paymentId: result.data.paymentId,
       qrCode: result.data.qrCode,
+      pixCopyPaste: result.data.pixCopyPaste,
       qrCodeBase64: result.data.qrCodeBase64,
       ticketUrl: result.data.ticketUrl,
+      expiresAt: result.data.expiresAt,
       sandbox: result.data.sandbox,
+    };
+    rememberLocalOrder(result.data.orderId);
+    state.orderStatus = {
+      order: { id: result.data.orderId, status: "pending" },
+      items: [],
+      deliveries: [],
+      keys: [],
     };
     toast("Pix gerado com seguranca.");
     renderCheckout();
+    fetchOrderStatus(result.data.orderId, true);
+    startOrderPolling(result.data.orderId);
   } catch (error) {
     toast(error.message);
   } finally {
@@ -1367,10 +1809,6 @@ document.addEventListener("submit", (event) => {
     event.preventDefault();
     handleCustomerLogin(event.target);
   }
-  if (event.target.id === "customerRegisterForm") {
-    event.preventDefault();
-    handleCustomerRegister(event.target);
-  }
   if (event.target.id === "productForm") {
     event.preventDefault();
     handleProductForm(event.target);
@@ -1382,6 +1820,10 @@ document.addEventListener("submit", (event) => {
   if (event.target.id === "couponForm") {
     event.preventDefault();
     handleCouponForm(event.target);
+  }
+  if (event.target.id === "keyForm") {
+    event.preventDefault();
+    handleKeyForm(event.target);
   }
 });
 
@@ -1454,10 +1896,24 @@ document.addEventListener("click", (event) => {
     return;
   }
 
+  const generatePix = event.target.closest("[data-generate-pix]");
+  if (generatePix) {
+    event.preventDefault();
+    const form = generatePix.closest("form");
+    if (form) handlePixCheckout(form);
+    return;
+  }
+
   const copyPix = event.target.closest("[data-copy-pix]");
   if (copyPix) {
     navigator.clipboard?.writeText(copyPix.dataset.copyPix);
-    toast("Codigo Pix copiado.");
+    toast("Codigo copiado.");
+    return;
+  }
+
+  if (event.target.closest("[data-close-purchase-popup]")) {
+    state.purchasePopupOrderId = null;
+    renderCheckout();
     return;
   }
 
