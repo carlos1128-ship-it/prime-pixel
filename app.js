@@ -112,6 +112,10 @@ const state = {
   orderStatus: null,
   orderPollTimer: null,
   purchasePopupOrderId: null,
+  metaPixelPageKey: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+  metaPixelViewContentId: "",
+  metaPixelCheckoutKey: "",
+  metaPixelPurchases: loadJson("prime-pixel-meta-purchases-v1", []),
 };
 
 const api = {
@@ -262,6 +266,68 @@ function currency(value) {
   return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+function roundPixelValue(value) {
+  return Math.round(Number(value || 0) * 100) / 100;
+}
+
+function metaContentFromProduct(item, quantity = 1) {
+  return {
+    value: roundPixelValue(Number(item?.price || 0) * Number(quantity || 1)),
+    currency: "BRL",
+    content_name: item?.name || "Produto",
+    content_ids: [String(item?.id || "")].filter(Boolean),
+    content_type: "product",
+    num_items: Number(quantity || 1),
+  };
+}
+
+function metaContentFromQuote(quote) {
+  const items = quote?.items || [];
+  const contentIds = items.map((item) => String(item.productId || item.id || "")).filter(Boolean);
+  const contentNames = items.map((item) => item.name || item.productName || "Produto").filter(Boolean);
+  return {
+    value: roundPixelValue(quote?.total ?? items.reduce((sum, item) => sum + Number(item.subtotal || item.total || 0), 0)),
+    currency: "BRL",
+    content_name: contentNames.join(", ") || "Carrinho PRIME PIXEL",
+    content_ids: contentIds,
+    content_type: "product",
+    num_items: items.reduce((sum, item) => sum + Number(item.quantity || 0), 0),
+  };
+}
+
+function metaContentFromOrder(details) {
+  const items = details?.items || [];
+  const contentIds = items.map((item) => String(item.productId || item.id || "")).filter(Boolean);
+  const contentNames = items.map((item) => item.productName || item.name || "Produto").filter(Boolean);
+  return {
+    value: roundPixelValue(details?.order?.total ?? items.reduce((sum, item) => sum + Number(item.total || 0), 0)),
+    currency: "BRL",
+    content_name: contentNames.join(", ") || "Pedido PRIME PIXEL",
+    content_ids: contentIds,
+    content_type: "product",
+    num_items: items.reduce((sum, item) => sum + Number(item.quantity || 0), 0),
+  };
+}
+
+function trackMetaPixel(eventName, payload = {}) {
+  if (typeof window.fbq !== "function") return;
+  window.fbq("track", eventName, payload);
+}
+
+function saveMetaPixelPurchases() {
+  state.metaPixelPurchases = [...new Set(state.metaPixelPurchases.filter(Boolean))].slice(0, 100);
+  saveJson("prime-pixel-meta-purchases-v1", state.metaPixelPurchases);
+}
+
+function trackMetaPixelPurchase(details) {
+  const orderId = details?.order?.id;
+  if (!orderId || !isPaidStatus(details?.order?.status)) return;
+  if (state.metaPixelPurchases.includes(orderId)) return;
+  trackMetaPixel("Purchase", metaContentFromOrder(details));
+  state.metaPixelPurchases.unshift(orderId);
+  saveMetaPixelPurchases();
+}
+
 function allProducts(includeInactive = false) {
   return state.store.products.filter((item) => includeInactive || item.active);
 }
@@ -309,7 +375,15 @@ function navigate(path) {
   window.location.hash = path;
 }
 
+function trackMetaPixelPageView() {
+  const pageKey = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (state.metaPixelPageKey === pageKey) return;
+  state.metaPixelPageKey = pageKey;
+  trackMetaPixel("PageView");
+}
+
 function render() {
+  trackMetaPixelPageView();
   updateAuthLink();
   const { path } = route();
   if (path === "/checkout" || path.startsWith("/pedido/")) closeCart();
@@ -505,6 +579,10 @@ function renderProductPage(id) {
   if (!item) {
     setApp(`<section class="container page-state"><h1>Produto nao encontrado</h1><a class="primary-button" href="#/">Voltar ao catalogo</a></section>`);
     return;
+  }
+  if (state.metaPixelViewContentId !== item.id) {
+    state.metaPixelViewContentId = item.id;
+    trackMetaPixel("ViewContent", metaContentFromProduct(item));
   }
   const category = getCategory(item.categoryId);
   const available = Number(item.stock || 0) > 0;
@@ -763,6 +841,11 @@ function renderCheckout() {
     `);
     return;
   }
+  const checkoutKey = JSON.stringify(cartPayload());
+  if (!state.pixPayment && state.metaPixelCheckoutKey !== checkoutKey) {
+    state.metaPixelCheckoutKey = checkoutKey;
+    trackMetaPixel("InitiateCheckout", metaContentFromQuote(quote));
+  }
 
   setApp(`
     <section class="container checkout-page">
@@ -978,6 +1061,7 @@ async function fetchOrderStatus(id, silent = false) {
     state.localOrders = [result.data, ...others];
   }
   const nextStatus = result.data?.order?.status;
+  if (isPaidStatus(nextStatus)) trackMetaPixelPurchase(result.data);
   if (previousStatus && previousStatus !== nextStatus && isPaidStatus(nextStatus)) {
     state.purchasePopupOrderId = id;
     toast("Pagamento aprovado. Seu produto foi liberado abaixo.");
@@ -1440,6 +1524,7 @@ function addToCart(id, open = true) {
   else state.cart.push({ id, quantity: 1 });
   saveCart();
   renderCart();
+  trackMetaPixel("AddToCart", metaContentFromProduct(item));
   toast("Produto adicionado ao carrinho.");
   if (open) openCart();
 }
@@ -1506,10 +1591,12 @@ function renderCart() {
 function updateQuantity(id, delta) {
   const item = state.cart.find((cartItem) => cartItem.id === id);
   if (!item) return;
+  const productItem = getProduct(id);
   item.quantity += delta;
   if (item.quantity <= 0) state.cart = state.cart.filter((cartItem) => cartItem.id !== id);
   saveCart();
   renderCart();
+  if (delta > 0 && productItem) trackMetaPixel("AddToCart", metaContentFromProduct(productItem));
 }
 
 function applyCoupon() {
@@ -1828,6 +1915,13 @@ document.addEventListener("submit", (event) => {
 });
 
 document.addEventListener("click", (event) => {
+  const whatsappLink = event.target.closest("a[href*='wa.me']");
+  if (whatsappLink) {
+    const payload = { content_name: "WhatsApp PRIME PIXEL", content_category: "contact" };
+    trackMetaPixel("Contact", payload);
+    trackMetaPixel("Lead", payload);
+  }
+
   const buyButton = event.target.closest("[data-buy]");
   if (buyButton) return addToCart(buyButton.dataset.buy, true);
 

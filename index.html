@@ -9,6 +9,20 @@
     />
     <title>PRIME PIXEL - Jogos digitais com compra segura</title>
     <link rel="icon" type="image/png" href="/assets/prime-pixel-icon.png?v=1" />
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1533527751769542');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,6 +32,15 @@
     <link rel="stylesheet" href="/styles.css?v=13" />
   </head>
   <body>
+    <noscript>
+      <img
+        height="1"
+        width="1"
+        style="display:none"
+        src="https://www.facebook.com/tr?id=1533527751769542&ev=PageView&noscript=1"
+        alt=""
+      />
+    </noscript>
     <a class="announce" href="#/ofertas">
       <span>
         Compra protegida em jogos digitais. Use <strong>PRIMEPIXEL30</strong> na primeira compra.
@@ -148,6 +171,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script src="/app.js?v=20"></script>
+    <script src="/app.js?v=22"></script>
   </body>
 </html>
