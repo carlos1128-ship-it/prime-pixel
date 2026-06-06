@@ -496,10 +496,11 @@ textarea:disabled {
 }
 
 .trust-section {
-  padding-bottom: 5rem;
+  padding-bottom: 3rem;
 }
 
 .trust-item,
+.review-card,
 .assurance-card,
 .metric-card,
 .panel,
@@ -524,6 +525,7 @@ textarea:disabled {
 }
 
 .trust-item span,
+.review-card p,
 .assurance-card p,
 .value-grid span,
 .section-head p,
@@ -533,6 +535,122 @@ textarea:disabled {
 .text-page p {
   color: rgb(var(--muted));
   line-height: 1.6;
+}
+
+.reviews-section {
+  padding-bottom: 5rem;
+}
+
+.reviews-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.reviews-heading h2,
+.review-card h3 {
+  margin: 0;
+}
+
+.reviews-heading p {
+  max-width: 620px;
+  margin: 0.65rem 0 0;
+  color: rgb(var(--muted));
+  line-height: 1.6;
+}
+
+.reviews-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid rgb(var(--border));
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.04);
+  white-space: nowrap;
+}
+
+.reviews-score small {
+  color: rgb(var(--muted));
+}
+
+.review-stars {
+  color: #facc15;
+  letter-spacing: 0;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.review-card {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-height: 245px;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at top right, hsl(var(--primary) / 0.08), transparent 38%),
+    linear-gradient(135deg, rgb(var(--surface) / 0.9), rgb(var(--background) / 0.72));
+}
+
+.review-top {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid hsl(var(--primary) / 0.42);
+  border-radius: 999px;
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
+  font-weight: 800;
+}
+
+.review-top strong,
+.review-top small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review-top small {
+  margin-top: 0.18rem;
+  color: hsl(var(--primary));
+  font-size: 0.78rem;
+}
+
+.review-top small svg {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+
+.review-top time {
+  color: rgb(var(--muted));
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.review-card h3 {
+  font-size: 1rem;
+}
+
+.review-card p {
+  margin: 0;
 }
 
 .store {
@@ -1503,12 +1621,18 @@ select option {
 
 .table-row {
   display: grid;
-  grid-template-columns: 1fr 1.4fr 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(180px, 1.65fr) minmax(0, 0.9fr) minmax(0, 0.8fr);
   gap: 1rem;
   align-items: center;
   min-height: 48px;
   padding: 0 1rem;
   border-bottom: 1px solid rgb(var(--border));
+}
+
+.table-row > span,
+.table-row > strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .table-row:last-child {
@@ -1521,6 +1645,16 @@ select option {
   font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
+}
+
+.order-items-list {
+  display: grid;
+  gap: 0.15rem;
+  color: rgb(var(--foreground));
+}
+
+.order-items-empty {
+  color: rgb(var(--muted));
 }
 
 .admin-split {
@@ -1742,6 +1876,10 @@ select option {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .product-page,
   .admin-layout,
   .admin-split,
@@ -1838,6 +1976,7 @@ select option {
   }
 
   .trust-strip,
+  .reviews-grid,
   .value-grid,
   .product-main,
   .metric-grid,
@@ -1846,10 +1985,33 @@ select option {
   }
 
   .section-head,
+  .reviews-heading,
   .admin-head,
   .category-title {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .reviews-score {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    border-radius: var(--radius);
+    padding-block: 0.75rem;
+    white-space: normal;
+  }
+
+  .review-top {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .review-top time {
+    grid-column: 2;
+  }
+
+  .review-avatar {
+    width: 38px;
+    height: 38px;
   }
 
   .product-grid {

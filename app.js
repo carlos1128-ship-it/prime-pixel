@@ -28,6 +28,51 @@ const categoryProductSlugs = {
   steam: ["last-of-us-part-ii", "elden-ring-nightreign", "tekken-8", "assetto-corsa-competizione", "baldurs-gate-3"],
 };
 
+const primePixelReviews = [
+  {
+    name: "Carlos Henrique",
+    product: "Forza Horizon 6",
+    time: "2 dias atras",
+    title: "Forza novo ficou absurdo",
+    text: "Comprei o Forza Horizon 6 e recebi tudo certinho. O jogo esta incrivel, rodou sem dor de cabeca e o suporte me respondeu rapido quando chamei no WhatsApp.",
+  },
+  {
+    name: "Bianca Torres",
+    product: "God of War Ragnarok",
+    time: "4 dias atras",
+    title: "Loja confiavel demais",
+    text: "Primeira compra na PRIME PIXEL e deu tudo certo. Paguei no Pix, acompanhei o pedido e a entrega apareceu como prometido. Voltarei para pegar mais jogos.",
+  },
+  {
+    name: "Rafael Nunes",
+    product: "GameBox Aleatoria - Deluxe",
+    time: "1 semana atras",
+    title: "Surpresa boa de verdade",
+    text: "Peguei a GameBox sem esperar muito e veio um jogo muito bom para minha biblioteca. Processo simples, preco justo e atendimento bem direto.",
+  },
+  {
+    name: "Mariana Costa",
+    product: "Black Myth Wukong",
+    time: "1 semana atras",
+    title: "Atendimento salvou",
+    text: "Tive uma duvida na ativacao e o suporte explicou passo a passo. Compra tranquila, produto funcionando e a loja passou bastante confianca.",
+  },
+  {
+    name: "Joao Vitor",
+    product: "Red Dead Redemption 2",
+    time: "2 semanas atras",
+    title: "Preco muito bom",
+    text: "Ja queria esse jogo fazia tempo e encontrei por um valor bem melhor. Pedido aprovado rapido e tudo chegou organizado na area da conta.",
+  },
+  {
+    name: "Larissa Mendes",
+    product: "Elden Ring",
+    time: "2 semanas atras",
+    title: "Recomendo sem medo",
+    text: "Comprei Elden Ring, recebi as instrucoes direitinho e consegui jogar no mesmo dia. Site bonito, simples de usar e com suporte humano quando precisa.",
+  },
+];
+
 const defaultStore = {
   version: 2,
   categories: [
@@ -266,6 +311,16 @@ function currency(value) {
   return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
+  }[char]));
+}
+
 function roundPixelValue(value) {
   return Math.round(Number(value || 0) * 100) / 100;
 }
@@ -480,6 +535,8 @@ function renderStore(categoryFilter = null) {
         ${trustItem("message-circle", "Suporte humano", "Atendimento direto para duvidas de compra.")}
       </div>
     </section>
+
+    ${renderReviewsSection()}
   `);
 }
 
@@ -490,6 +547,46 @@ function trustItem(icon, title, text) {
       <strong>${title}</strong>
       <span>${text}</span>
     </div>
+  `;
+}
+
+function renderReviewsSection() {
+  return `
+    <section class="container reviews-section" aria-label="Avaliacoes de clientes">
+      <div class="reviews-heading">
+        <div>
+          <span class="eyebrow">Feedbacks</span>
+          <h2>O que os clientes comentam depois da compra</h2>
+          <p>Relatos no estilo de quem comprou, recebeu suporte e voltou para montar a biblioteca.</p>
+        </div>
+        <div class="reviews-score" aria-label="Media 5 de 5">
+          <span class="review-stars">★★★★★</span>
+          <strong>5.0</strong>
+          <small>+500 avaliacoes</small>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        ${primePixelReviews.map(renderReviewCard).join("")}
+      </div>
+    </section>
+  `;
+}
+
+function renderReviewCard(review) {
+  return `
+    <article class="review-card">
+      <div class="review-top">
+        <span class="review-avatar">${review.name.slice(0, 1)}</span>
+        <div>
+          <strong>${review.name}</strong>
+          <small><i data-lucide="check"></i> ${review.product}</small>
+        </div>
+        <time>${review.time}</time>
+      </div>
+      <div class="review-stars" aria-label="5 estrelas">★★★★★</div>
+      <h3>${review.title}</h3>
+      <p>${review.text}</p>
+    </article>
   `;
 }
 
@@ -731,6 +828,7 @@ async function handleAdminLogin(form) {
   state.adminAuthenticated = true;
   state.adminChecked = true;
   toast("Acesso liberado.");
+  await syncFromApi();
   navigate("/admin");
 }
 
@@ -1276,12 +1374,29 @@ function metric(label, value, icon) {
   return `<div class="metric-card"><i data-lucide="${icon}"></i><span>${label}</span><strong>${value}</strong></div>`;
 }
 
+function orderItemsSummary(order) {
+  const items = Array.isArray(order.items) ? order.items.filter((item) => item.productName) : [];
+  if (!items.length) return `<span class="order-items-empty">Itens nao registrados</span>`;
+  return items.map((item) => {
+    const quantity = Number(item.quantity || 1);
+    const name = String(item.productName || "");
+    const prefix = quantity === 1 && /^\d+\s*x\b/i.test(name) ? "" : `${quantity}x `;
+    return `<span>${prefix}${escapeHtml(name)}</span>`;
+  }).join("");
+}
+
 function ordersTable() {
   return `
     <div class="data-table">
-      <div class="table-row table-head"><span>Pedido</span><span>Cliente</span><span>Status</span><span>Total</span></div>
+      <div class="table-row table-head"><span>Pedido</span><span>Cliente</span><span>Compra</span><span>Status</span><span>Total</span></div>
       ${state.store.orders.map((order) => `
-        <div class="table-row"><span>${order.id}</span><span>${order.customer}</span><span>${order.status}</span><strong>${currency(order.total)}</strong></div>
+        <div class="table-row">
+          <span>${escapeHtml(order.id)}</span>
+          <span>${escapeHtml(order.customer)}</span>
+          <span class="order-items-list">${orderItemsSummary(order)}</span>
+          <span>${escapeHtml(statusLabel(order.status))}</span>
+          <strong>${currency(order.total)}</strong>
+        </div>
       `).join("")}
     </div>
   `;

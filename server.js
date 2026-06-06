@@ -182,6 +182,10 @@ function requireText(value, label) {
   return normalized;
 }
 
+function normalizeEmail(value) {
+  return String(value || "").trim().toLowerCase();
+}
+
 function money(value, label) {
   const number = Number(value);
   if (!Number.isFinite(number) || number < 0) throw new Error(`${label} invalido`);
@@ -281,6 +285,16 @@ function mapOrder(row) {
     paidAt: row.paid_at,
     publicOrderToken: row.public_order_token || "",
     date: row.created_at,
+    items: Array.isArray(row.items)
+      ? row.items.map((item) => ({
+          id: item.id || "",
+          productId: item.productId || item.product_id || "",
+          productName: item.productName || item.product_name || "Produto",
+          quantity: Number(item.quantity || 0),
+          unitPrice: Number(item.unitPrice ?? item.unit_price ?? 0),
+          total: Number(item.total || 0),
+        }))
+      : [],
   };
 }
 
@@ -323,7 +337,28 @@ async function bootstrap(req) {
        order by created_at desc`
     ),
     admin
-      ? pool.query("select * from orders order by created_at desc limit 50")
+      ? pool.query(
+          `select o.*,
+            coalesce(
+              json_agg(
+                json_build_object(
+                  'id', oi.id,
+                  'productId', oi.product_id,
+                  'productName', oi.product_name,
+                  'quantity', oi.quantity,
+                  'unitPrice', oi.unit_price,
+                  'total', oi.total
+                )
+                order by oi.created_at
+              ) filter (where oi.id is not null),
+              '[]'::json
+            ) as items
+           from orders o
+           left join order_items oi on oi.order_id = o.id
+           group by o.id
+           order by o.created_at desc
+           limit 50`
+        )
       : customer
         ? pool.query("select * from orders where customer_email = $1 order by created_at desc limit 25", [customer.email])
         : Promise.resolve({ rows: [] }),
@@ -623,11 +658,34 @@ function normalizeCartItems(items) {
   }));
 }
 
-async function calculateCart(input) {
+const firstPurchaseCoupons = new Set(["PRIMEPIXEL30"]);
+const activeOrderStatuses = ["pending", "paid", "paid_pending_delivery", "delivered"];
+
+function isFirstPurchaseCoupon(code) {
+  return firstPurchaseCoupons.has(String(code || "").trim().toUpperCase());
+}
+
+async function assertFirstPurchaseCouponAvailable(code, email, client = pool) {
+  if (!isFirstPurchaseCoupon(code)) return;
+  const customerEmail = normalizeEmail(email);
+  if (!customerEmail) throw new Error(`${code} e exclusivo para primeira compra. Informe o email para validar.`);
+  const previous = await client.query(
+    `select id
+     from orders
+     where lower(customer_email) = $1
+       and status = any($2::text[])
+     limit 1`,
+    [customerEmail, activeOrderStatuses]
+  );
+  if (previous.rows.length) throw new Error(`${code} e exclusivo para a primeira compra deste email.`);
+}
+
+async function calculateCart(input, options = {}) {
+  const queryClient = options.client || pool;
   const cartItems = normalizeCartItems(input.items || input.cart || []);
   const ids = [...new Set(cartItems.map((item) => item.id).filter(isUuid))];
   const slugs = [...new Set(cartItems.map((item) => item.id).filter((id) => !isUuid(id)))];
-  const products = await pool.query(
+  const products = await queryClient.query(
     `select p.*, c.name as category_name
      from products p
      left join categories c on c.id = p.category_id
@@ -665,7 +723,7 @@ async function calculateCart(input) {
   let couponMessage = "";
 
   if (couponCode) {
-    const couponResult = await pool.query(
+    const couponResult = await queryClient.query(
       `select id, code, type, discount_type, value, discount_value, active, is_active, starts_at, expires_at,
         max_uses, used_count, min_order_value, product_id
        from coupons
@@ -681,6 +739,8 @@ async function calculateCart(input) {
     if (coupon.max_uses !== null && Number(coupon.used_count || 0) >= Number(coupon.max_uses)) throw new Error("Cupom sem usos disponiveis");
     if (subtotal < Number(coupon.min_order_value || 0)) throw new Error("Pedido abaixo do minimo do cupom");
     if (coupon.product_id && !lines.some((item) => item.productId === coupon.product_id)) throw new Error("Cupom nao se aplica a estes produtos");
+    const couponCustomerEmail = options.customerEmail || input.customer?.email;
+    if (couponCustomerEmail) await assertFirstPurchaseCouponAvailable(coupon.code, couponCustomerEmail, queryClient);
 
     const discountType = coupon.type || coupon.discount_type;
     const discountValue = Number(coupon.value ?? coupon.discount_value ?? 0);
@@ -786,18 +846,23 @@ async function createMercadoPagoPix({ orderId, total, customer }) {
 }
 
 async function createPixCheckout(input, req) {
-  const quote = await calculateCart(input);
-  if (quote.total <= 0) throw new Error("Total invalido para Pix");
   const session = customerSession(req);
   const customer = {
     name: input.customer?.name || session?.name || "Cliente Prime Pixel",
     email: requireText(input.customer?.email || session?.email, "Email"),
     phone: input.customer?.phone || "",
   };
+  const couponCode = String(input.coupon || input.couponCode || "").trim().toUpperCase();
 
   const client = await pool.connect();
+  let quote;
   try {
     await client.query("begin");
+    if (isFirstPurchaseCoupon(couponCode)) {
+      await client.query("select pg_advisory_xact_lock(hashtext($1))", [`first-purchase:${normalizeEmail(customer.email)}`]);
+    }
+    quote = await calculateCart(input, { customerEmail: customer.email, client });
+    if (quote.total <= 0) throw new Error("Total invalido para Pix");
     const order = await client.query(
       `insert into orders (
         customer_name, customer_email, customer_phone, subtotal, discount, discount_total, coupon_code,
